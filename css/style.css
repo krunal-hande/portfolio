@@ -1,0 +1,220 @@
+    /* Base Dark Tech Theme */
+    :root {
+      --bg-deep: #060a14;
+      --bg-surface: #0a1020;
+      --cyan: #38bdf8;
+      --cyan-bright: #00e5ff;
+      --purple: #8b5cf6;
+      --violet: #a855f7;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Animated Background Grid */
+    .bg-tech-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(139, 92, 246, 0.05) 1px, transparent 1px);
+      animation: gridDrift 28s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes gridDrift {
+      0% { background-position: 0 0; }
+      100% { background-position: 48px 48px; }
+    }
+
+    /* Ambient Glow Orbs */
+    .bg-glow-orbs {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.09), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(139, 92, 246, 0.09), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(0, 229, 255, 0.05), transparent 45%);
+    }
+
+    /* Top Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #00e5ff, #38bdf8, #8b5cf6, #a855f7);
+      z-index: 100;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.7);
+      transition: width 0.08s linear;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 8px 32px -8px rgba(56, 189, 248, 0.2), 0 0 0 1px rgba(139, 92, 246, 0.18);
+    }
+
+    /* Gradient Text */
+    .text-gradient {
+      background: linear-gradient(135deg, #00e5ff 0%, #38bdf8 45%, #a855f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Glowing Buttons */
+    .btn-primary-glow {
+      background: linear-gradient(135deg, #0284c7, #7c3aed);
+      position: relative;
+      z-index: 1;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.45), 0 0 40px rgba(139, 92, 246, 0.25);
+    }
+
+    .btn-outline-glow {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .btn-outline-glow:hover {
+      transform: translateY(-2px);
+      border-color: #00e5ff;
+      background: rgba(56, 189, 248, 0.1);
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.25);
+    }
+
+    /* Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Pipeline & Architecture Interactive Nodes */
+    .arch-node {
+      background: rgba(10, 16, 32, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .arch-node:hover,
+    .arch-node.active-node {
+      border-color: #00e5ff;
+      background: rgba(56, 189, 248, 0.14);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .arch-arrow {
+      color: rgba(148, 163, 184, 0.45);
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+    }
+
+    .arch-arrow.active-arrow {
+      color: #00e5ff;
+      text-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
+    }
+
+    /* Terminal Styling */
+    .terminal-window {
+      background: rgba(6, 10, 20, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.7), 0 0 25px rgba(56, 189, 248, 0.1);
+    }
+
+    .terminal-output::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .terminal-output::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.5);
+    }
+
+    .terminal-output::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+    }
+
+    /* Floating SVG Animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .animate-float {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseDash {
+      to { stroke-dashoffset: -24; }
+    }
+
+    .svg-flow-line {
+      stroke-dasharray: 6 6;
+      animation: pulseDash 1.6s linear infinite;
+    }
+
+    /* Timeline Vertical Line */
+    .timeline-line {
+      background: linear-gradient(180deg, #00e5ff 0%, #8b5cf6 60%, rgba(139, 92, 246, 0.1) 100%);
+    }
+
+    /* Toast Notification */
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      background: rgba(10, 16, 32, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(56, 189, 248, 0.2);
+      backdrop-filter: blur(12px);
+      animation: toastSlideIn 0.3s ease forwards;
+    }
+
+    @keyframes toastSlideIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+/* Architecture diagram animation */
+.arch-group { animation: archPulse 6s ease-in-out infinite; }
+@keyframes archPulse { 0%,100% { border-color: rgba(30,41,59,1); } 50% { border-color: rgba(56,189,248,0.45); box-shadow: 0 0 18px rgba(56,189,248,0.12); } }
+@media (prefers-reduced-motion: reduce) { .arch-group, .bg-tech-grid { animation: none !important; } .reveal { opacity: 1; transform: none; } }
